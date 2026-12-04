@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Request | BloodConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="BloodConnect Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </span>
+        Blood<span>Connect</span>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="find-blood.html">Find Blood</a>
+        <a href="request-blood.html" class="active">Blood Request</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="donate.html" class="nav-cta">Donate Blood</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>Request Blood</h1>
+        <p>Submit a blood requirement for a patient or hospital. Requests appear immediately in our live coordination list.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container form-layout">
+        <div class="form-card">
+          <h2>Blood Request Form</h2>
+          <p class="form-subtitle">Provide accurate patient and hospital details for faster response.</p>
+
+          <div id="requestAlert" class="alert" role="alert" aria-live="polite">
+            <span class="alert-text"></span>
+          </div>
+
+          <form id="requestForm" novalidate>
+            <div class="form-group">
+              <label for="reqPatientName">Patient / Requester Name <span class="required">*</span></label>
+              <input type="text" id="reqPatientName" name="patientName" class="form-control" placeholder="e.g., Rajeshwari Devi" required />
+              <div id="reqPatientNameError" class="error-msg"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reqBloodGroup">Required Blood Group <span class="required">*</span></label>
+                <select id="reqBloodGroup" name="bloodGroup" class="form-control" required>
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+                <div id="reqBloodGroupError" class="error-msg"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="reqUnits">Units Needed <span class="required">*</span></label>
+                <input type="number" id="reqUnits" name="units" class="form-control" min="1" max="20" placeholder="e.g., 2" required />
+                <div id="reqUnitsError" class="error-msg"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reqHospitalCity">Hospital Name &amp; City <span class="required">*</span></label>
+              <input type="text" id="reqHospitalCity" name="hospitalCity" class="form-control" placeholder="e.g., City Care Hospital, Mumbai" required />
+              <div id="reqHospitalCityError" class="error-msg"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reqPhone">Contact Phone Number <span class="required">*</span></label>
+                <input type="tel" id="reqPhone" name="phone" class="form-control" placeholder="e.g., +91 98200 11002" required />
+                <div id="reqPhoneError" class="error-msg"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="reqUrgency">Urgency Level</label>
+                <select id="reqUrgency" name="urgency" class="form-control">
+                  <option value="Normal">Normal</option>
+                  <option value="Urgent">Urgent</option>
+                  <option value="Critical">Critical (Immediate)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+              Submit Blood Request
+            </button>
+          </form>
+        </div>
+
+        <aside class="info-panel">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            24/7 Emergency Desk
+          </h3>
+          <ul class="checklist">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Keep a hospital requisition slip ready during blood collection.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>For critical cases, also call our helpline: <strong>+91 1800-123-4567</strong>.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>You can directly search matching donors on the Find Blood page.</span>
+            </li>
+          </ul>
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--red-tint-strong);">
+            <a href="find-blood.html" class="btn btn-outline btn-sm">Find Matching Donors</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Recent Requests Table -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <h2>Recent Blood Requests</h2>
+          <p>Sample and newly submitted blood requests for demonstration.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient / Requester</th>
+                <th>Blood Group</th>
+                <th>Units</th>
+                <th>Hospital &amp; City</th>
+                <th>Urgency</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="recentRequestsBody">
+              <!-- Populated by js/app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </span>
+            BloodConnect
+          </a>
+          <p>Connecting voluntary donors, blood banks, and patients to ensure timely, safe access to blood across all 8 blood groups.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="donate.html">Donor Registration</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="find-blood.html">Find Blood</a></li>
+            <li><a href="request-blood.html">Blood Request</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Emergency Helpline</h4>
+          <p>24/7 Support: +91 1800-123-4567</p>
+          <p>Email: help@bloodconnect.org</p>
+          <p>Location: Central Medical Plaza, Mumbai</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 BloodConnect Blood Bank Management System. All rights reserved.</span>
+        <span>All 8 Blood Groups: A+, A-, B+, B-, AB+, AB-, O+, O-</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
